@@ -1,0 +1,28 @@
+# dsh-srezai profile bundle patch.
+#
+# Applied as a profile layer after the base and app bundles, so installing the
+# package wires srezai in automatically: no cordis.patch.yml edits are needed.
+# Removing the package (`dsh plugin --profile web remove dsh-srezai`) drops this
+# whole layer and restores the base web providers.
+#
+# The row id `web-search-srezai` is also the configuration page key
+# (`dsh-srezai#web-search-srezai`) and the settings namespace shown in the
+# Plugins page.
+
+- insert:
+    - id: web-search-srezai
+      name: 'dsh-srezai'
+      config:
+        apiKeyEnv: SREZAI_API_KEY
+
+# Pin both halves of the web seam to the provider registered by this package.
+# A patch replaces the targeted row's whole config, so both keys are restated.
+- id: web
+  config:
+    searchProvider: srezai
+    fetchProvider: srezai
+
+# This package is now the search backend: stop mounting the heavy DeepSeek
+# search provider. It can be re-enabled in a later layer with disabled: false.
+- id: web-search-deepseek
+  disabled: true
