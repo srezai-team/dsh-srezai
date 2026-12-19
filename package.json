@@ -1,7 +1,7 @@
 {
   "name": "dsh-srezai",
-  "version": "0.1.0",
-  "description": "srezai-backed web search and page fetch providers for the DeepSeek Harness web capability seam (ctx.web). Strong Russian-web coverage, clean Markdown, citeable sources.",
+  "version": "0.1.1",
+  "description": "srezAI web search and page fetch plugin for DeepSeek Harness: Russian-web coverage, clean Markdown, cited sources.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -17,7 +17,7 @@
   ],
   "license": "MIT",
   "author": "srezai",
-  "homepage": "https://srezai.ru",
+  "homepage": "https://srezai.ru/integrations/deepseek-harness",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/srezai-team/dsh-srezai.git"
@@ -28,11 +28,14 @@
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
+    "deepseek",
     "web-search",
     "web-fetch",
+    "web-search-plugin",
     "srezai",
     "russian-web",
-    "mcp"
+    "markdown",
+    "ai-agents"
   ],
   "engines": {
     "node": ">=24.9.0",
